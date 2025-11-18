@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>WaveIt - Gesture Navigation System</title>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/font-awesome/css/font-awesome.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/styles.css') }}">
+    <script>
+        function startCamera() {
+            fetch('/start_camera', { method: 'POST' })
+                .then(response => response.json())
+                .then(data => console.log(data.status));
+        }
+
+        function stopCamera() {
+            fetch('/stop_camera', { method: 'POST' })
+                .then(response => response.json())
+                .then(data => console.log(data.status));
+        }
+
+        function goBackToDashboard() {
+            document.getElementById('info-container').style.display = 'none';
+            document.getElementById('dashboard-container').style.display = 'block';
+        }
+
+        function goToHomePage() {
+            document.getElementById('dashboard-container').style.display = 'none';
+            document.getElementById('info-container').style.display = 'block';
+        }
+    </script>
+</head>
+<body>
+    <!-- Login Page -->
+    <div class="login-container" id="login-container">
+        <h2>Welcome to WaveIt</h2>
+        <form id="login-form">
+            <div class="input-group">
+                <label for="username">Username</label>
+                <input type="text" id="username" name="username" required>
+            </div>
+            <div class="input-group">
+                <label for="password">Password</label>
+                <input type="password" id="password" name="password" required>
+            </div>
+            <div class="input-group">
+                <label for="confirm-password">Confirm Password</label>
+                <input type="password" id="confirm-password" name="confirm-password" required>
+            </div>
+            <button type="submit">Login</button>
+        </form>
+        <p class="error-message" id="error-message"></p>
+    </div>
+
+    <!-- Dashboard Page -->
+    <div class="dashboard-container" id="dashboard-container" style="display: none;">
+        <div class="sidebar">
+            <h2>WaveIt Dashboard</h2>
+            <nav>
+                <ul>
+                    <li><a href="#" id="home" onclick="goToHomePage()">Home</a></li>
+                    <li><a href="#" id="start-webcam-sidebar" onclick="startCamera()">Start Webcam</a></li>
+                    <li><a href="#" id="stop-webcam-sidebar" onclick="stopCamera()">Stop Webcam</a></li>
+                    <li><a href="#" id="logout">Logout</a></li>
+                </ul>                
+            </nav>
+        </div>
+        <div class="main-content">
+            <h1>Gesture-Based Number Input</h1>
+            <p class="welcome-message">Welcome to WaveIt! Use hand gestures for seamless navigation.</p>
+            <div id="gesture-area" style="display: none;">
+                <video id="video" width="640" height="480" autoplay playsinline></video>
+            </div>
+            <p id="error-message" style="color: red;"></p>
+            <div id="output">
+                <h2>Recognized Number: <span id="recognized-number">None</span></h2>
+            </div>
+            <div class="action-buttons">
+                <button id="stop-webcam-btn" style="display: none;" onclick="stopCamera()">Stop Webcam</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Home Page -->
+    <div class="info-container" id="info-container" style="display: none;">
+        <h1>About WaveIt</h1>
+        <p>In radiology departments, especially those in <span class="info-highlight">sterile environments</span> like operating rooms or diagnostic imaging centers, traditional input devices can pose challenges.</p>
+        <p>WaveIt offers a <span class="info-highlight">gesture-based navigation system</span> to enable radiologists and medical practitioners to interact with medical images without physical contact.</p>
+
+        <div class="feature-list">
+            <div class="feature-item">
+                <i class="fa fa-mouse-pointer"></i>
+                <h3>Seamless Interaction</h3>
+                <p>Navigate and interact with medical images using intuitive hand gestures.</p>
+            </div>
+            <div class="feature-item">
+                <i class="fa fa-heartbeat"></i>
+                <h3>Hygienic and Safe</h3>
+                <p>Operate in sterile environments without touching traditional devices.</p>
+            </div>
+            <div class="feature-item">
+                <i class="fa fa-search"></i>
+                <h3>Enhanced Precision</h3>
+                <p>Zoom, rotate, and select regions of interest with high accuracy.</p>
+            </div>
+            <div class="feature-item">
+                <i class="fa fa-cloud"></i>
+                <h3>Cloud Integration</h3>
+                <p>Access images and reports remotely for better flexibility.</p>
+            </div>
+        </div>
+        <button id="back-to-dashboard-home-btn" onclick="goBackToDashboard()">Back to Dashboard</button>
+    </div>
+
+    <script src="{{ url_for('static', filename='js/script.js') }}"></script>
+</body>
+</html>
